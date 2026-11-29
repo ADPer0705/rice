@@ -1,0 +1,1 @@
+require("adper.js_ftplugin").setup()

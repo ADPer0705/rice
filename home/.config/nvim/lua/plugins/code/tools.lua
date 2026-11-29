@@ -7,11 +7,13 @@ return {
   dependencies = { "williamboman/mason.nvim" },
   opts = {
     ensure_installed = {
-      -- formatters (used by lua/plugins/formatting.lua)
+      -- formatters (used by lua/plugins/code/formatting.lua)
+      "stylua",
       "gofumpt",
       "prettier",
       "shfmt",
       "clang-format",
+      "ktlint",
       -- go tooling (code generation / analysis)
       "gomodifytags",
       "impl",
@@ -19,13 +21,13 @@ return {
       "gotests",
       "staticcheck",
       "gotestsum", -- neotest-golang runner
-      -- linters (used by lua/plugins/lint.lua)
+      -- linters (used by lua/plugins/code/lint.lua)
       "golangci-lint",
       "shellcheck",
-      -- debug adapters (used by lua/plugins/dap.lua)
-      "delve",   -- go
-      "debugpy", -- python
-      "codelldb", -- rust / c / cpp
+      -- debug adapters (used by lua/plugins/code/dap.lua)
+      "delve",            -- go
+      "debugpy",          -- python
+      "codelldb",         -- rust / c / cpp
       "js-debug-adapter", -- javascript / typescript
     },
     run_on_start = true,

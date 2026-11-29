@@ -1,38 +1,40 @@
--- netrw fallback: opens a bare-bones browser at the current file's dir.
--- Not your daily driver (that's Telescope + Harpoon below) but useful for
--- one-off browsing without leaving nvim.
-vim.keymap.set("n", "<leader>pv", vim.cmd.Ex, { desc = "Open netrw at file's dir" })
-
--- move selected lines up/down, re-indenting as they go
+-- Move selected lines up/down, re-indenting as they go (gv re-selects, = indents)
 vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv", { desc = "Move selection down" })
 vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv", { desc = "Move selection up" })
 
--- keep the cursor centered through half-page jumps and search hops
-vim.keymap.set("n", "<C-d>", "<C-d>zz")
-vim.keymap.set("n", "<C-u>", "<C-u>zz")
+-- Smooth mouse-like scrolling (3 lines per step, cursor stays centered; animated by snacks.scroll)
+-- Unified on j (down) / k (up) so all vertical navigation uses the same two keys.
+vim.keymap.set({ "n", "x" }, "<C-j>", "3jzz", { desc = "Scroll down (centered)" })
+vim.keymap.set({ "n", "x" }, "<C-k>", "3kzz", { desc = "Scroll up (centered)" })
+
+-- Keep cursor centered when jumping between search matches (zv opens any fold containing the match)
 vim.keymap.set("n", "n", "nzzzv")
 vim.keymap.set("n", "N", "Nzzzv")
 
--- paste over a visual selection without clobbering the unnamed register
+-- Paste over a visual selection without clobbering the unnamed register ("_ is black hole)
 vim.keymap.set("x", "<leader>p", [["_dP]], { desc = "Paste without overwriting register" })
 
--- explicit system-clipboard yank/delete (keeps default register nvim-only)
-vim.keymap.set({ "n", "v" }, "<leader>y", [["+y]], { desc = "Yank to system clipboard" })
-vim.keymap.set("n", "<leader>Y", [["+Y]], { desc = "Yank line to system clipboard" })
-vim.keymap.set({ "n", "v" }, "<leader>d", [["_d]], { desc = "Delete without yanking" })
+-- Delete without overwriting the unnamed/clipboard register (<leader>D frees <leader>d for Debug)
+vim.keymap.set({ "n", "v" }, "<leader>D", [["_d]], { desc = "Delete without yanking" })
 
+-- Map Ctrl+c to Esc in Insert mode so InsertLeave autocmds (autosave, lint) still fire
 vim.keymap.set("i", "<C-c>", "<Esc>")
 vim.keymap.set("n", "Q", "<nop>") -- disable Ex mode, nobody means to hit this
 
-vim.keymap.set("n", "<C-k>", "<cmd>cnext<CR>zz", { desc = "Next quickfix item" })
-vim.keymap.set("n", "<C-j>", "<cmd>cprev<CR>zz", { desc = "Prev quickfix item" })
+-- Quickfix list navigation, centered on jump (matches ]d/[d and ]c/[c convention)
+vim.keymap.set("n", "]q", "<cmd>cnext<CR>zz", { desc = "Next quickfix item" })
+vim.keymap.set("n", "[q", "<cmd>cprev<CR>zz", { desc = "Prev quickfix item" })
 
--- replace every occurrence of the word under the cursor, cursor lands mid-command
-vim.keymap.set("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]],
-  { desc = "Replace word under cursor (file-wide)" })
+-- Replace every occurrence of the word under the cursor; cursor lands mid-command
+vim.keymap.set("n", "<leader>cw", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]],
+  { desc = "Replace word under cursor" })
 
-vim.keymap.set("n", "<leader>x", "<cmd>!chmod +x %<CR>", { silent = true, desc = "chmod +x current file" })
+-- Make the current buffer's file executable (%)
+vim.keymap.set("n", "<leader>ux", "<cmd>!chmod +x %<CR>", { silent = true, desc = "chmod +x current file" })
 
--- move up and down through visual line when wrapped lines
-vim.keymap.set({"n", "v"}, "j", "gj", { desc = "Move down by visual line" })
-vim.keymap.set({"n", "v"}, "k", "gk", { desc = "Move up by visual line" })
+-- Move by wrapped screen lines on single j/k, but jump by real lines when given a count (e.g. 4j, 4k)
+-- Uses "x" instead of "v" so Select mode (used by LuaSnip placeholders) still types literal j/k
+vim.keymap.set({ "n", "x" }, "j", "v:count == 0 ? 'gj' : 'j'",
+  { expr = true, silent = true, desc = "Down (wrapped; real line with count)" })
+vim.keymap.set({ "n", "x" }, "k", "v:count == 0 ? 'gk' : 'k'",
+  { expr = true, silent = true, desc = "Up (wrapped; real line with count)" })

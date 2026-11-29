@@ -1,13 +1,13 @@
--- Rust-specific extras, the counterpart to gopher.nvim in lua/plugins/go.lua.
+-- Rust-specific extras, the counterpart to gopher.nvim in lua/plugins/languages/go.lua.
+-- Buffer-local <leader>l* keymaps live in after/ftplugin/rust.lua.
 --
 -- rustaceanvim owns the `rust-analyzer` client. It does NOT go through
--- nvim-lspconfig, so rust_analyzer is deliberately absent from lua/plugins/lsp.lua
+-- nvim-lspconfig, so rust_analyzer is deliberately absent from lua/plugins/code/lsp.lua
 -- (both the Mason list and the vim.lsp.enable list) and excluded from
 -- mason-lspconfig's automatic_enable. One owner, one client per buffer.
 --
 -- The binary comes from rustup (`rustup component add rust-analyzer`), not
 -- Mason: that ties the server to your toolchain and honours rust-toolchain.toml.
--- Mason's rust-analyzer was uninstalled for the same reason.
 return {
   {
     "mrcjkb/rustaceanvim",
@@ -23,7 +23,7 @@ return {
                 allFeatures = true, -- analyse code behind feature gates
               },
               check = {
-                command = "clippy", -- clippy diagnostics through RA; see lint.lua
+                command = "clippy", -- clippy diagnostics through RA; see lua/plugins/code/lint.lua
               },
               procMacro = {
                 enable = true, -- without this, macro-heavy crates lose completion
@@ -36,11 +36,24 @@ return {
           },
         },
         -- Auto-detect Mason's codelldb and load launch configs on LspAttach,
-        -- so lua/plugins/dap.lua needs no hand-written dap.configurations.rust.
+        -- so lua/plugins/code/dap.lua needs no hand-written dap.configurations.rust.
         dap = { autoload_configurations = true },
-        -- Tests through neotest (see lua/plugins/neotest.lua) when available.
+        -- Tests through neotest (see lua/plugins/code/neotest.lua) when available.
         tools = { test_executor = "background" },
       }
     end,
+  },
+  {
+    -- Inline crate versions, feature completion, and upgrade actions inside Cargo.toml
+    "saecki/crates.nvim",
+    event = "BufRead Cargo.toml",
+    opts = {
+      lsp = {
+        enabled = true,
+        actions = true,
+        completion = true,
+        hover = true,
+      },
+    },
   },
 }

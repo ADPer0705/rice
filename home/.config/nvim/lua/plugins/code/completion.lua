@@ -1,3 +1,4 @@
+-- Insert-mode autocompletion (LSP + snippets + buffer + path).
 return {
   "hrsh7th/nvim-cmp",
   event = "InsertEnter",
@@ -21,13 +22,14 @@ return {
       mapping = cmp.mapping.preset.insert({
         ["<C-p>"] = cmp.mapping.select_prev_item(),
         ["<C-n>"] = cmp.mapping.select_next_item(),
-        ["<C-d>"] = cmp.mapping.scroll_docs(-4),
-        ["<C-f>"] = cmp.mapping.scroll_docs(4),
+        ["<C-j>"] = cmp.mapping.scroll_docs(4),
+        ["<C-k>"] = cmp.mapping.scroll_docs(-4),
         ["<C-Space>"] = cmp.mapping.complete(),
         ["<CR>"] = cmp.mapping.confirm({ select = true }),
         ["<Tab>"] = cmp.mapping.select_next_item(),
         ["<S-Tab>"] = cmp.mapping.select_prev_item(),
       }),
+      -- Tier 1: LSP & snippets; Tier 2 (fallback): words in open buffers & filesystem paths
       sources = cmp.config.sources({
         { name = "nvim_lsp" },
         { name = "luasnip" },
