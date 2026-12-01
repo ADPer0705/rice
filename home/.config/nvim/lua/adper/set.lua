@@ -19,6 +19,17 @@ vim.opt.smartindent = true -- basic C-like auto-indent (treesitter indentexpr ov
 -- Line wrapping
 vim.opt.wrap = true      -- visually wrap long lines
 vim.opt.linebreak = true -- wrap at word boundaries instead of mid-word
+vim.opt.textwidth = 80   -- comment hard-wrap column (also used by gq / gw)
+
+-- Hard-wrap only comments while typing (not code). Re-applied per filetype
+-- because built-in ftplugins can reset formatoptions.
+vim.api.nvim_create_autocmd("FileType", {
+  group = vim.api.nvim_create_augroup("CommentWrapOptions", { clear = true }),
+  callback = function()
+    vim.opt_local.formatoptions:remove("t") -- don't auto-wrap code
+    vim.opt_local.formatoptions:append("cqj") -- wrap comments, allow gq, strip leaders on J
+  end,
+})
 
 -- Sync unnamed register with the OS system clipboard (+)
 vim.opt.clipboard = "unnamedplus"
@@ -40,4 +51,4 @@ vim.opt.signcolumn = "yes"                -- always reserve sign gutter so text 
 vim.opt.isfname:append("@-@")             -- treat '@' as part of filenames (e.g. for `gf`)
 
 vim.opt.updatetime = 50    -- idle delay (ms) before CursorHold fires (default: 4000ms)
-vim.opt.colorcolumn = "100" -- vertical ruler at column 100
+vim.opt.colorcolumn = "80,100" -- rulers: 80 (comments), 100 (code)

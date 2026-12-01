@@ -38,3 +38,6 @@ vim.keymap.set({ "n", "x" }, "j", "v:count == 0 ? 'gj' : 'j'",
   { expr = true, silent = true, desc = "Down (wrapped; real line with count)" })
 vim.keymap.set({ "n", "x" }, "k", "v:count == 0 ? 'gk' : 'k'",
   { expr = true, silent = true, desc = "Up (wrapped; real line with count)" })
+
+-- Reflow the current comment/paragraph block to textwidth, keeping the cursor in place
+vim.keymap.set("n", "<leader>cq", "gwip", { desc = "Reflow comment block" })
