@@ -23,7 +23,7 @@ kaggle v2.2.5
 - kaggle
 merklewatch v1.0.0
 - merklewatch
-mineru v4.2.3
+mineru v4.3.0
 - mineru
 - mineru-api
 - mineru-kit
@@ -38,11 +38,9 @@ ruff v0.17.6
 semgrep v1.187.0
 - pysemgrep
 - semgrep
-semgrep-mcp v0.9.0
-- semgrep-mcp
 sempropos v1.0.1
 - sem
-transformers v5.24.1
+transformers v5.25.1
 - transformers
 volatility3 v2.28.2
 - vol
