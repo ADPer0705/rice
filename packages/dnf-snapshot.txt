@@ -496,6 +496,7 @@ dnf5daemon-server-polkit
 dnf5-plugins
 dnf-data
 dnf-plugins-core
+dnf-utils
 dnsenum
 dnsmap
 dnsmasq
@@ -606,6 +607,7 @@ ffmpegthumbnailer-libs
 ffmpegthumbs
 fftw-libs-double
 fftw-libs-single
+ffuf
 file
 file-libs
 filelight
@@ -647,6 +649,7 @@ fonts-filesystem
 fonts-srpm-macros
 foremost
 forge-srpm-macros
+forticlient
 fortune-mod
 fpaste
 fpc-srpm-macros
@@ -1431,8 +1434,8 @@ kmenuedit
 kmines
 kmod
 kmod-libs
-kmod-nvidia-7.3.4-300.fc45.x86_64
 kmod-nvidia-7.3.6-300.fc45.x86_64
+kmod-nvidia-7.3.8-300.fc45.x86_64
 kmodtool
 kmouth
 kmscon
